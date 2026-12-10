@@ -1,0 +1,12 @@
+{
+  "identifier": "assetmonkey",
+  "name": "AssetMonkey",
+  "version": "1.0.0",
+  "description": "Game assets from words: 3D models, rigged animated characters, icons, sounds, music, PBR materials.",
+  "author": "AssetMonkey",
+  "authorUrl": "https://assetmonkey.ai",
+  "homepage": "https://assetmonkey.ai",
+  "cloudEndpoint": "https://assetmonkey.ai/mcp",
+  "icon": "https://assetmonkey.ai/brand/mark.svg",
+  "tags": ["gamedev", "3d", "game-assets", "animation", "sound-effects", "music", "icons", "pbr-materials"]
+}

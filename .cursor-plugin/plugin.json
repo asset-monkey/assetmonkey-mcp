@@ -1,0 +1,22 @@
+{
+  "name": "assetmonkey",
+  "version": "1.0.0",
+  "description": "Game assets from words: 3D models, rigged animated characters, icons, sounds, music, PBR materials.",
+  "author": { "name": "AssetMonkey" },
+  "homepage": "https://assetmonkey.ai",
+  "repository": "https://github.com/asset-monkey/assetmonkey-mcp",
+  "license": "MIT",
+  "keywords": ["gamedev", "3d", "game assets", "animation", "sound effects", "music", "icons", "pbr materials"],
+  "logo": "assets/logo.svg",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "ASSETMONKEY_API_KEY": {
+        "type": "string",
+        "title": "AssetMonkey API key",
+        "description": "An API key (am_...) made at https://assetmonkey.ai/studio/account/mcp"
+      }
+    },
+    "required": ["ASSETMONKEY_API_KEY"]
+  }
+}

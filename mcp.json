@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "assetmonkey": {
+      "url": "https://assetmonkey.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${ASSETMONKEY_API_KEY}"
+      }
+    }
+  }
+}
