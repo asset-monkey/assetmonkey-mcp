@@ -1,42 +1,63 @@
-# AssetMonkey MCP
+<p align="center">
+  <a href="https://assetmonkey.ai"><img src="assets/logo-plate.png" width="104" alt="AssetMonkey"></a>
+</p>
 
-[![AssetMonkey MCP connector](https://glama.ai/mcp/connectors/ai.assetmonkey/game-assets/badges/score.svg)](https://glama.ai/mcp/connectors/ai.assetmonkey/game-assets)
+<h1 align="center">AssetMonkey MCP</h1>
 
-Let your coding agent make the assets your game needs, through one remote MCP server: 3D models, rigged and animated characters, pictures, game icons and UI pieces, sound effects, music, voice lines and seamless PBR materials.
+<p align="center">
+  Your AI agent makes your game's assets:<br>
+  3D models, animated characters, icons, sounds, music and materials.
+</p>
 
-- **Endpoint:** `https://assetmonkey.ai/mcp` (Streamable HTTP)
-- **Auth:** `Authorization: Bearer am_...`, an API key from your AssetMonkey account
-- **Official MCP Registry:** `ai.assetmonkey/game-assets`
+<p align="center">
+  <a href="https://glama.ai/mcp/connectors/ai.assetmonkey/game-assets"><img src="https://glama.ai/mcp/connectors/ai.assetmonkey/game-assets/badges/score.svg" alt="AssetMonkey MCP connector on Glama"></a>
+</p>
 
-This repository holds the setup guides and client manifests. The server is hosted by AssetMonkey; there is nothing to install or run.
+<p align="center">
+  <img src="assets/showcase/explorer-v2.webp" height="150" alt="A rigged explorer character">
+  <img src="assets/showcase/gorilla-v2.webp" height="150" alt="A rigged gorilla warrior">
+  <img src="assets/showcase/jade-dragon.webp" height="150" alt="A jade dragon">
+  <img src="assets/showcase/treasure-chest.webp" height="150" alt="A treasure chest">
+  <br><sub>Made with AssetMonkey.</sub>
+</p>
 
-## What your agent can make
+## Set up in 2 steps
 
-- **3D models:** a game-ready GLB from words or a picture: one mesh, at most 20,000 triangles (or 10,000, 5,000 or 3,000), centred and 1 unit at its largest side.
-- **Animated characters:** rigged on one of nine skeletons (human, fox, horse, bird, dragon, kaiju, spider, snake, shark) with skin weights, then animated from a library of clips. Animations cost no credits.
-- **Your own GLB:** optimized as a game-ready prop, or rebuilt and rigged for animation.
-- **Pictures, game icons and UI pieces:** icons cut out as PNGs, lists of them in one go, packed into an atlas; game screens split into their pieces.
-- **Sounds:** sound effects, music tracks and voice lines (MP3).
-- **Materials:** seamless PBR materials for floors, walls and ground.
-- **Styles:** one look across pictures, icons, materials and the models made from them.
+**1. Get a free API key** at [assetmonkey.ai/studio/account/mcp](https://assetmonkey.ai/studio/account/mcp).
 
-## Quick start
-
-1. Make a free account and an API key at [assetmonkey.ai/studio/account/mcp](https://assetmonkey.ai/studio/account/mcp).
-2. Add the server to your client (below).
-3. Ask your agent: _"Use AssetMonkey to show my credits."_ It calls `get_account`, which is free. An `unauthorized` error means the key is wrong or was deleted.
-
-The examples read the key from the environment variable `ASSETMONKEY_API_KEY`, or show `am_...` where you paste it. A file that holds your key itself is yours alone: do not commit it.
-
-### Claude Code
+**2. Add AssetMonkey to your agent.** In Claude Code, run this with your key:
 
 ```sh
-claude mcp add --transport http --scope user assetmonkey \
-  https://assetmonkey.ai/mcp \
-  --header "Authorization: Bearer am_..."
+claude mcp add --transport http --scope user assetmonkey https://assetmonkey.ai/mcp \
+  --header "Authorization: Bearer am_YOUR_KEY"
 ```
 
-Or for one project, in `.mcp.json`:
+Then ask your agent: _"Use AssetMonkey to show my credits."_
+
+Using another client? Open yours:
+
+<details>
+<summary><b>Cursor</b></summary>
+
+Add to `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "assetmonkey": {
+      "url": "https://assetmonkey.ai/mcp",
+      "headers": { "Authorization": "Bearer am_YOUR_KEY" }
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>VS Code (GitHub Copilot)</b></summary>
+
+Add to `~/.copilot/mcp-config.json`:
 
 ```json
 {
@@ -44,78 +65,57 @@ Or for one project, in `.mcp.json`:
     "assetmonkey": {
       "type": "http",
       "url": "https://assetmonkey.ai/mcp",
-      "headers": { "Authorization": "Bearer ${ASSETMONKEY_API_KEY}" }
-    }
-  }
-}
-```
-
-### Cursor
-
-`~/.cursor/mcp.json` (every project) or `.cursor/mcp.json` (one project):
-
-```json
-{
-  "mcpServers": {
-    "assetmonkey": {
-      "url": "https://assetmonkey.ai/mcp",
-      "headers": { "Authorization": "Bearer ${env:ASSETMONKEY_API_KEY}" }
-    }
-  }
-}
-```
-
-### VS Code (GitHub Copilot)
-
-`~/.copilot/mcp-config.json` (every workspace) or `.mcp.json` (one workspace):
-
-```json
-{
-  "mcpServers": {
-    "assetmonkey": {
-      "type": "http",
-      "url": "https://assetmonkey.ai/mcp",
-      "headers": { "Authorization": "Bearer ${ASSETMONKEY_API_KEY}" },
+      "headers": { "Authorization": "Bearer am_YOUR_KEY" },
       "tools": ["*"]
     }
   }
 }
 ```
 
-### Codex CLI
+</details>
+
+<details>
+<summary><b>Codex CLI</b></summary>
 
 ```sh
-export ASSETMONKEY_API_KEY="am_..."
-codex mcp add assetmonkey --url https://assetmonkey.ai/mcp \
-  --bearer-token-env-var ASSETMONKEY_API_KEY
+export ASSETMONKEY_API_KEY="am_YOUR_KEY"
+codex mcp add assetmonkey --url https://assetmonkey.ai/mcp --bearer-token-env-var ASSETMONKEY_API_KEY
 ```
 
-### Gemini CLI
+</details>
+
+<details>
+<summary><b>Gemini CLI</b></summary>
 
 ```sh
-gemini mcp add --transport http --scope user \
-  --header "Authorization: Bearer am_..." \
+gemini mcp add --transport http --scope user --header "Authorization: Bearer am_YOUR_KEY" \
   assetmonkey https://assetmonkey.ai/mcp
 ```
 
-### Windsurf
+</details>
 
-`mcp_config.json` (Cascade's MCP menu, **Open MCP config file**):
+<details>
+<summary><b>Windsurf</b></summary>
+
+Add to `mcp_config.json` (Cascade's MCP menu, **Open MCP config file**):
 
 ```json
 {
   "mcpServers": {
     "assetmonkey": {
       "serverUrl": "https://assetmonkey.ai/mcp",
-      "headers": { "Authorization": "Bearer ${env:ASSETMONKEY_API_KEY}" }
+      "headers": { "Authorization": "Bearer am_YOUR_KEY" }
     }
   }
 }
 ```
 
-### Cline
+</details>
 
-`cline_mcp_settings.json`:
+<details>
+<summary><b>Cline</b></summary>
+
+Add to `cline_mcp_settings.json`:
 
 ```json
 {
@@ -123,19 +123,34 @@ gemini mcp add --transport http --scope user \
     "assetmonkey": {
       "type": "streamableHttp",
       "url": "https://assetmonkey.ai/mcp",
-      "headers": { "Authorization": "Bearer am_..." },
-      "disabled": false,
-      "autoApprove": []
+      "headers": { "Authorization": "Bearer am_YOUR_KEY" }
     }
   }
 }
 ```
 
-### Claude (Desktop, web and mobile)
+</details>
 
-**Customize > Connectors**, **+ Add**, **Add custom connector**: URL `https://assetmonkey.ai/mcp`, sign-in method **API key**, sent as **Authorization: Bearer**. Paste the key without `Bearer`.
+<details>
+<summary><b>Claude (desktop, web, mobile)</b></summary>
 
-Each client's full guide, with how to check it is connected: [assetmonkey.ai/docs/mcp](https://assetmonkey.ai/docs/mcp).
+**Customize > Connectors**, **+ Add**, **Add custom connector**:
+
+- URL: `https://assetmonkey.ai/mcp`
+- Sign-in method: **API key**, sent as **Authorization: Bearer**
+- Key: `am_YOUR_KEY` (without `Bearer`)
+
+</details>
+
+<details>
+<summary><b>Any other client</b></summary>
+
+- URL: `https://assetmonkey.ai/mcp` (Streamable HTTP)
+- Header: `Authorization: Bearer am_YOUR_KEY`
+
+</details>
+
+A file with your key in it is yours alone: keep it out of git. Each client's full guide: [assetmonkey.ai/docs/mcp](https://assetmonkey.ai/docs/mcp).
 
 ## Things to ask
 
@@ -144,20 +159,23 @@ Each client's full guide, with how to check it is connected: [assetmonkey.ai/doc
 - _"Make a stone floor material and a torch crackling sound for my dungeon."_
 - _"Optimize this GLB for the web at 5,000 triangles."_
 
-## How it works
+## What it makes
 
-Every generation is a job. A tool returns the job at once with its credits reserved; `get_job` with `wait_seconds` waits until it has finished, and `get_jobs` follows many at once. A retry with the same `idempotency_key` returns the same job, charged once, and a failed job gives its credits back. `estimate_cost` quotes an input before anything is spent; `get_account` shows the credits left. The server's instructions tell the agent which tool to use for what and what each error means.
+| | |
+| --- | --- |
+| 🧊 **3D models** | Game-ready GLB, one mesh, at most 20,000 triangles (or 10k, 5k, 3k) |
+| 🦍 **Animated characters** | Rigged on one of nine skeletons, animated from a clip library; animations are free |
+| 🖼️ **Pictures, icons and UI** | Icons cut out as PNG, packed into atlases; game screens split into pieces |
+| 🔊 **Sounds** | Sound effects, music and voice lines |
+| 🧱 **Materials** | Seamless PBR materials for floors, walls and ground |
+| 🛠️ **Your own GLB** | Optimized as a prop, or rebuilt and rigged |
 
-## Plans
-
-A free plan every month, and commercial use of what you make on every plan. Plans and what each asset costs: [assetmonkey.ai/pricing](https://assetmonkey.ai/pricing).
+A free plan every month, and commercial use of what you make on every plan: [pricing](https://assetmonkey.ai/pricing).
 
 ## More
 
-- [MCP setup guides](https://assetmonkey.ai/docs/mcp) · [REST API reference](https://assetmonkey.ai/docs/api) · [llms.txt](https://assetmonkey.ai/llms.txt)
-- [The studio](https://assetmonkey.ai/studio): the same tools in the browser
-- Problems with the MCP server or these guides: [open an issue](../../issues). Anything else: [assetmonkey.ai/contact](https://assetmonkey.ai/contact).
+[Docs](https://assetmonkey.ai/docs/mcp) · [REST API](https://assetmonkey.ai/docs/api) · [Studio](https://assetmonkey.ai/studio) · [llms.txt](https://assetmonkey.ai/llms.txt) · [Contact](https://assetmonkey.ai/contact)
 
-## License
+Something wrong with the server or these guides? [Open an issue](../../issues).
 
-The files in this repository are under the [MIT License](LICENSE). The AssetMonkey service is under its [terms](https://assetmonkey.ai/terms).
+The files here are under the [MIT License](LICENSE); the service is under its [terms](https://assetmonkey.ai/terms).
