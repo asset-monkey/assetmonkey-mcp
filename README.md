@@ -1,11 +1,14 @@
 <p align="center">
-  <a href="https://assetmonkey.ai"><img src="assets/logo-plate.png" width="104" alt="AssetMonkey"></a>
+  <a href="https://assetmonkey.ai">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/wordmark-on-dark.svg">
+      <img src="assets/wordmark.svg" width="340" alt="AssetMonkey">
+    </picture>
+  </a>
 </p>
 
-<h1 align="center">AssetMonkey MCP</h1>
-
 <p align="center">
-  Your AI agent makes your game's assets:<br>
+  <b>The MCP server for game assets.</b> Your AI agent makes them:<br>
   3D models, animated characters, icons, sounds, music and materials.
 </p>
 
