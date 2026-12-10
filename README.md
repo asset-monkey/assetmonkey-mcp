@@ -161,7 +161,7 @@ A file with your key in it is yours alone: keep it out of git. Each client's ful
 
 ## What it makes
 
-| | |
+| Asset | What you get |
 | --- | --- |
 | 🧊 **3D models** | Game-ready GLB, one mesh, at most 20,000 triangles (or 10k, 5k, 3k) |
 | 🦍 **Animated characters** | Rigged on one of nine skeletons, animated from a clip library; animations are free |
