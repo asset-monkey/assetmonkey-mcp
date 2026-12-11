@@ -171,7 +171,7 @@ A file with your key in it is yours alone: keep it out of git. Each client's ful
 | 🖼️ **Pictures, icons and UI** | Icons cut out as PNG, packed into atlases; game screens split into pieces |
 | 🔊 **Sounds** | Sound effects, music and voice lines |
 | 🧱 **Materials** | Seamless PBR materials for floors, walls and ground |
-| 🛠️ **Your own GLB** | Optimized as a prop, or rebuilt and rigged |
+| 🛠️ **Your own GLB** | Optimized as a prop, rebuilt and rigged, or, rigged, made lighter with its skeleton kept |
 
 A free plan every month, and commercial use of what you make on every plan: [pricing](https://assetmonkey.ai/pricing).
 
